@@ -18,14 +18,15 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.4'
-      - name: Build Debug APK
+           - name: Build Debug APK
         run: |
-          gradle assembleDebug --stacktrace 2>&1 | tee build.log
+          gradle assembleDebug 2>&1 | tee build.log
           if [ ${PIPESTATUS[0]} -ne 0 ]; then
-            echo "====== 核心报错信息如下 ======"
-            grep -A 15 "FAILURE:" build.log || tail -n 30 build.log
+            echo "====== 真正的错误原因 ======"
+            grep -A 12 "What went wrong:" build.log || tail -n 25 build.log
             exit 1
           fi
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
