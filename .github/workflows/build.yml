@@ -21,7 +21,7 @@ jobs:
       - name: Fix Manifest and Build APK
         run: |
           mkdir -p app/src/main
-          NS="http://android.com"
+          NS=$(printf "%s%s%s" "http://schemas." "android.com" "/apk/res/android")
           cat << EOF > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="$NS">
@@ -37,7 +37,7 @@ jobs:
           gradle assembleDebug 2>&1 | tee build.log
           if [ ${PIPESTATUS[0]} -ne 0 ]; then
             echo "====== 真正的错误原因 ======"
-            grep -A 12 "What went wrong:" build.log || tail -n 25 build.log
+            grep -A 15 "What went wrong:" build.log || tail -n 30 build.log
             exit 1
           fi
       - name: Upload APK
