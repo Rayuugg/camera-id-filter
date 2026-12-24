@@ -10,9 +10,10 @@
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
-            android:value="Filter auxiliary camera IDs (keep 0 and 1 only)" />
+            android:value="Filter auxiliary camera IDs" />
         <meta-data
             android:name="xposedminversion"
             android:value="82" />
     </application>
+
 </manifest>
